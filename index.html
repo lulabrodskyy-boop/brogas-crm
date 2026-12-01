@@ -96,6 +96,20 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+/* Registro de actividad diaria */
+.activity-log { margin:18px 32px 32px; background:#fff; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.06); padding:18px 20px; }
+.activity-log h2 { font-size:16px; margin-bottom:10px; }
+.log-entry { border-top:1px solid #eee; padding:12px 0; }
+.log-entry h3 { font-size:13.5px; color:#0f3460; margin-bottom:6px; }
+.log-entry p { font-size:12px; color:#555; margin-bottom:8px; }
+.log-entry .log-scroll { overflow-x:auto; }
+.log-entry table { width:100%; border-collapse:collapse; font-size:12px; min-width:640px; }
+.log-entry th, .log-entry td { text-align:left; padding:5px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+.log-entry th { background:#f7f8fa; font-weight:600; }
+.prio-alta { color:#c62828; font-weight:700; }
+.prio-media { color:#e65100; font-weight:600; }
+.prio-baja { color:#607d8b; }
+.flag-new { background:#fff3e0; color:#e65100; border-radius:4px; padding:0 4px; font-size:10.5px; }
 </style>
 </head>
 <body>
@@ -134,6 +148,34 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+<div class="activity-log" id="activityLog">
+  <h2>🗒️ Registro de actividad diaria (rutina CRM)</h2>
+  <!-- LOG-ENTRIES: las entradas nuevas se agregan debajo de esta línea (más reciente primero) -->
+  <div class="log-entry">
+    <h3>2026-12-01 · Revisión de la bandeja (últimas 24 h)</h3>
+    <p>Hilos revisados: ~50 (≈20 relevantes para ventas o postventa; el resto son personales o publicidad). Se crearon 5 borradores de respuesta en Gmail para los casos de prioridad alta.
+       Remitentes sin coincidencia en VENDEDORES_DIRECTOS 2.xlsx: julio.bramajo@brogas.com, matias.gauna@brogas.com, victor.brogas@yahoo.com.ar (alias de BARRERAS VICTOR) y sandrabusnadiego@gmail.com (consumidora final, nueva).</p>
+    <div class="log-scroll"><table>
+      <thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>UNION FERRETERA SA</td><td>[PV-2611-0007] Faltante art. 1450 (12 de 24 u)</td><td>Reclamo / faltante</td><td class="prio-alta">Alta</td><td>Logística confirmó un error de armado. <b>Borrador</b> al cliente: ofrecer reenvío o N/C.</td></tr>
+        <tr><td>LIDER (AA0054) · vend. Barreras</td><td>Faltante 6050 x12 y 6152 x5</td><td>Reclamo / faltante</td><td class="prio-alta">Alta</td><td>Logística confirmó 2 cajas sin despachar; N/C solicitada. <b>Borrador</b> a Victor.</td></tr>
+        <tr><td>Kalusner · vend. Barreras</td><td>URGENTE – bulto faltante (Andreani)</td><td>Pedido urgente / envío</td><td class="prio-alta">Alta</td><td>Bulto en tránsito; el cliente debe cargar el reclamo en Andreani. <b>Borrador</b> a Victor.</td></tr>
+        <tr><td>PAPASODARO MAURICIO (AA0273) · vend. Zanier ✔</td><td>Calefón cod. 300 con pérdida de agua (caño mal soldado)</td><td>Reclamo / garantía</td><td class="prio-alta">Alta</td><td>Vincular con el caso de garantía de R. Heinze. <b>Borrador</b> a Romina.</td></tr>
+        <tr><td>Sgariglio Elvio <span class="flag-new">vend. no listado</span></td><td>7 reguladores cod. 4029 con falla</td><td>Reclamo / producto</td><td class="prio-alta">Alta</td><td>Pedir factura y detalle de la falla; revisar el lote. <b>Borrador</b> a Matías Gauna.</td></tr>
+        <tr><td>Caceres y Brugna (A01777)</td><td>Bulto perdido – planchas biferas</td><td>Estado de pedido</td><td class="prio-media">Media</td><td>Caso Andreani CAS-6227769-K7L8D3 abierto. Vence el plazo de 7 días hábiles el ~04/12: si no llega, hacer N/C y reenvío.</td></tr>
+        <tr><td>MULTIMAT ACE · vend. Barreras</td><td>Pago con descuento de cartuchos 477 devueltos</td><td>Pago</td><td class="prio-media">Media</td><td>Retiro de la devolución en Expreso Santa Rosa y emisión de N/C para equilibrar la cuenta (J. Grimaldi).</td></tr>
+        <tr><td>Florida Camping (003524) <span class="flag-new">vend. no listado</span></td><td>Botella de hidratación oxidada</td><td>Reclamo / producto</td><td class="prio-media">Media</td><td>Evaluación de Servicio Técnico.</td></tr>
+        <tr><td>Assel Leonardo (AA0842) <span class="flag-new">vend. no listado</span></td><td>Soplete 2702 no funciona</td><td>Reclamo / producto</td><td class="prio-media">Media</td><td>Evaluación de Servicio Técnico.</td></tr>
+        <tr><td>Repuestos Murolo</td><td>[PV-2611-0002] Faltante o daño</td><td>Reclamo / faltante</td><td class="prio-media">Media</td><td>Seguir el caso de Postventa.</td></tr>
+        <tr><td>Aparicio E. V. · BRANTIZ SA · Mitesani SAS · S. L. Cufre</td><td>Formularios de alta de cliente</td><td>Lead / alta</td><td class="prio-media">Media</td><td>Validar los datos fiscales y asignar vendedor.</td></tr>
+        <tr><td>Sandra Busnadiego <span class="flag-new">nuevo</span></td><td>Cocina Brolux 1560 – serigrafía de perillas borrada</td><td>Consulta de producto</td><td class="prio-baja">Baja</td><td>Postventa: enviar foto del panel con las marcas.</td></tr>
+        <tr><td>Consumidores finales (varios)</td><td>Consultas de repuestos o garantías (Abrigo, Salerno, Salas, Bo, Lucero, Heinze, Delprat, Soto, Colombo, Gustavo)</td><td>Consulta de producto</td><td class="prio-baja">Baja</td><td>Circuito normal de Postventa.</td></tr>
+        <tr><td>Interno</td><td>Productos discontinuados al 30-11-26 · Ingreso de importados · Garrafera</td><td>Información interna</td><td class="prio-baja">Baja</td><td>Revisar el listado de discontinuados antes de cotizar.</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
