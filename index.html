@@ -96,6 +96,16 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.activity-log { margin:4px 32px 24px; background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.07); padding:16px 20px; overflow-x:auto; }
+.activity-log h2 { font-size:15px; margin-bottom:10px; color:#0f3460; }
+.log-entry { border-top:1px solid #f0f0f0; padding:12px 0; }
+.log-entry:first-of-type { border-top:none; }
+.log-entry h3 { font-size:13px; margin-bottom:8px; }
+.log-entry table { box-shadow:none; border-radius:6px; }
+.log-entry th { background:#16213e; font-size:10px; padding:7px 9px; }
+.log-entry td { font-size:12px; padding:7px 9px; }
+.p-alta { color:#b91c1c; font-weight:700; } .p-media { color:#c2410c; font-weight:700; } .p-baja { color:#666; }
+.log-note { font-size:11.5px; color:#555; margin-top:8px; line-height:1.5; }
 </style>
 </head>
 <body>
@@ -134,6 +144,32 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+
+<section class="activity-log" id="activityLog">
+  <h2>📋 Registro diario de actividad</h2>
+  <!-- LOG-ENTRIES: nuevas entradas arriba -->
+  <div class="log-entry" data-fecha="2026-12-02">
+    <h3>02/12/2026 — 12 correos comerciales procesados (últimas 24 h) · 4 borradores de respuesta</h3>
+    <table>
+      <thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>Andreani (proveedor) – Nadia Iuliano</td><td>NC / estado de cuenta</td><td>Pago</td><td class="p-alta">Alta</td><td>Enviar orden de pago aplicando 5 NC. Borrador de respuesta creado ✉</td></tr>
+        <tr><td>Sergio Aguilar (AA0608)</td><td>Figura entregado y no lo recibió</td><td>Reclamo / entrega</td><td class="p-alta">Alta</td><td>Seguir reclamo Andreani CAS-6396017-B2J9R2 (seg. 400400007808133), suc. Neuquén</td></tr>
+        <tr><td>Frávega (marketplace)</td><td>CAFM-65983 Órdenes pendientes de despacho</td><td>Estado de pedido</td><td class="p-alta">Alta</td><td>Despachar FVG-v95304280frvg-01 para evitar penalidad</td></tr>
+        <tr><td>ICBC Mall (marketplace)</td><td>Estado de entrega pedidos Nov #347091</td><td>Estado de pedido</td><td class="p-alta">Alta</td><td>16 pedidos sin despachar (64% entregado); cargar tracking</td></tr>
+        <tr><td>Carlos Lanuti – NUEVO</td><td>Consulta Repuestos – 60 u. quemador 01.QUE204.Z</td><td>Consulta producto (volumen)</td><td class="p-alta">Alta</td><td>Cotizar precio mayorista + envío a San Lorenzo, SF. Borrador creado ✉</td></tr>
+        <tr><td>Jose Manuel Montaña – NUEVO</td><td>Consulta Repuestos – hornallas 145/180 mm</td><td>Pedido pendiente</td><td class="p-alta">Alta</td><td>Reenviar presupuesto actualizado (orig. $225.136,37). Borrador creado ✉</td></tr>
+        <tr><td>Evelyn Aguilar – NUEVO</td><td>Resistencia 600W 00.RES600WI + error web (PV-2612-0001)</td><td>Consulta producto / reclamo web</td><td class="p-media">Media</td><td>Presupuestar repuesto; revisar error del formulario del catálogo. Borrador creado ✉</td></tr>
+        <tr><td>Mirian Pariz – Camping Iguazu – NUEVO</td><td>Nuevo mensaje desde Mayoristas</td><td>Lead mayorista</td><td class="p-media">Media</td><td>Agregado a Nuevos leads; asignar vendedor (Misiones)</td></tr>
+        <tr><td>Ferretería Industrial Viseu (J. I. Pisco) – NUEVO</td><td>Formulario Alta de Cliente</td><td>Alta de cliente</td><td class="p-media">Media</td><td>Cta. cte., Escobar BA, ejecutivo Julio – validar en Cobranzas</td></tr>
+        <tr><td>Agromec Bulonera (S. A. Sanchez) – NUEVO</td><td>Formulario Alta de Cliente</td><td>Alta de cliente</td><td class="p-media">Media</td><td>Cta. cte., Centenario NQN, ejecutivo Nestor – validar en Cobranzas</td></tr>
+        <tr><td>De Todo Mayorista (F. Huzuliak) – NUEVO</td><td>Formulario Alta de Cliente</td><td>Alta de cliente</td><td class="p-baja">Baja</td><td>Contado, Villa del Rosario CBA. Email facturación con typo (@gmai.com)</td></tr>
+        <tr><td>Hernán Blanco – Medicus</td><td>Luciana, una consulta</td><td>Propuesta comercial (proveedor)</td><td class="p-baja">Baja</td><td>Seguimiento de propuesta de cobertura médica; responder si interesa</td></tr>
+      </tbody>
+    </table>
+    <p class="log-note">Ningún remitente coincide con clientes/leads existentes; los marcados NUEVO no figuran en la base. Se excluyeron promociones, notificaciones personales y correos internos administrativos.</p>
+  </div>
+</section>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
@@ -156,6 +192,7 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-01", nombre:"Mirian Liliana",         apellido:"Pariz",          razon_social:"Camping Iguazu",                      cuit:"27342686570",    email:"parizmirian@gmail.com",             telefono:"03757211434",       rubro:"Turismo",                                                 comentarios:"Iguazú, Misiones. Formato: Venta al público",                                                             messageId:"1a2321d4983227da" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
