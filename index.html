@@ -95,6 +95,13 @@ tr.row-conv:hover { background:#fff9c4; }
 .toast.show { transform:translateY(0); opacity:1; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
+.daily-log { margin:16px 32px; background:#fff; border:1px solid #e5e5e5; border-radius:10px; padding:14px 18px; font-size:13px; color:#222; }
+.daily-log h2 { font-size:15px; margin:0 0 8px; }
+.daily-log details { margin:6px 0; }
+.daily-log summary { cursor:pointer; font-weight:600; }
+.daily-log table { width:100%; border-collapse:collapse; margin-top:8px; font-size:12px; }
+.daily-log th, .daily-log td { border-bottom:1px solid #eee; padding:5px 6px; text-align:left; vertical-align:top; }
+.daily-log .p-alta { color:#c0392b; font-weight:700; } .daily-log .p-media { color:#d68910; font-weight:600; } .daily-log .p-baja { color:#7f8c8d; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
 </style>
 </head>
@@ -133,6 +140,31 @@ tr.row-conv:hover { background:#fff9c4; }
     <tbody id="tbody"></tbody>
   </table>
 </div>
+<div class="daily-log" id="dailyLog">
+  <h2>📋 Registro diario de actividad (rutina CRM)</h2>
+  <!--LOG-START-->
+  <details open data-date="2026-12-03">
+    <summary>03/12/2026 — 13 emails de clientes/operación revisados · 2 leads mayoristas nuevos · 3 borradores creados</summary>
+    <table>
+      <thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>Aquaterra SMA SRL (AA0192) — vía Marcelo Grill <em>(remitente no figura en VENDEDORES_DIRECTOS)</em></td><td>Faltante en pedido — caja vacía</td><td>Reclamo / faltante</td><td class="p-alta">Alta</td><td>Borrador creado pidiendo factura/remito y producto; coordinar reposición con Logística</td></tr>
+        <tr><td>Torrens Maximiliano (A02970) — vía Logística</td><td>Pedido no entregado (Andreani CAS-6373536-V7Z4Z5)</td><td>Estado de pedido</td><td class="p-alta">Alta</td><td>Logística confirmó: en sucursal destino desde 13/11, algunos bultos en devolución. Decidir si se autoriza reenvío</td></tr>
+        <tr><td>Ferretera Gral Paz — vía C. Carpena / C. Veltri</td><td>Devoluciones por desperfectos</td><td>Pago / devoluciones</td><td class="p-alta">Alta</td><td>Resolver devoluciones antes de fin de año para no demorar pagos</td></tr>
+        <tr><td>Papasodaro Mauricio (AA0273) — cliente de Romina Zanier</td><td>Reclamo calefón (Heinze) + Martina Serrato</td><td>Reclamo garantía</td><td class="p-alta">Alta</td><td>Borrador creado; enviar n° de seguimiento al despachar; buscar formulario de M. Serrato</td></tr>
+        <tr><td>Rosana Heinze (consumidor final)</td><td>Consulta Garantías — envió dirección</td><td>Reclamo garantía</td><td class="p-alta">Alta</td><td>Borrador de confirmación creado; despachar calefón nuevo</td></tr>
+        <tr><td>ICBC Mall</td><td>Hilo abierto AAEBMGYYE / 383515</td><td>Marketplace</td><td class="p-alta">Alta</td><td>Responder en mensajería ICBC antes de 24 h hábiles (si no, se convierte en reclamo)</td></tr>
+        <tr><td>Santiago Lafosse — Plataforma Comercial Patagónica / LARA S.A. <em>(nuevo)</em></td><td>Nuevo cliente mayorista (WhatsApp, x2)</td><td>Consulta producto / alta</td><td class="p-media">Media</td><td>Agregado como lead; asignar vendedor (Río Negro)</td></tr>
+        <tr><td>Agustin Montenegro <em>(nuevo)</em></td><td>Formulario Mayoristas web</td><td>Consulta producto</td><td class="p-media">Media</td><td>Agregado como lead; asignar vendedor (Sgo. del Estero)</td></tr>
+        <tr><td>Alejandro (aleabrea) <em>(nuevo)</em></td><td>Cambio de anafe a cartucho</td><td>Postventa</td><td class="p-media">Media</td><td>Responder días/horarios para retirar en persona</td></tr>
+        <tr><td>Sandra Busnadiego <em>(nuevo)</em></td><td>Cocina Brolux 1560 — panel horno</td><td>Consulta técnica</td><td class="p-media">Media</td><td>Enviar foto nítida del panel del horno</td></tr>
+        <tr><td>Ezequiel Antonio Rosa <em>(nuevo)</em></td><td>Repuestos — perillas Brolux 1530</td><td>Consulta repuestos</td><td class="p-media">Media</td><td>Cotizar 3× 00.PER0009 + 1× 00.PER0010</td></tr>
+        <tr><td>Graciela / Viviana F. Gómez <em>(nuevos)</em></td><td>[PV-2612-0002/0003] Consulta técnica (Brogui)</td><td>Consulta técnica</td><td class="p-baja">Baja</td><td>Seguimiento por Postventa</td></tr>
+        <tr><td>Medvescek / F. S. Blanco</td><td>Formularios de alta de cliente</td><td>Alta cliente (interno)</td><td class="p-baja">Baja</td><td>Gestión de Cobranzas</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
 <div class="update-info" id="updateInfo"></div>
 <div class="toast" id="toast"></div>
 
@@ -156,6 +188,8 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-02", nombre:"Agustin",                apellido:"Montenegro",     razon_social:"Agustin Montenegro",                  cuit:"20387801708",    email:"agustinmontenegroam10@gmail.com",   telefono:"03854117816",       rubro:"Polirubro",                                               comentarios:"Santiago del Estero. Venta al público. Quisiera obtener información sobre el tema mayorista.",              messageId:"1a23841203928de9" },
+  { fecha:"2026-12-02", nombre:"Santiago",               apellido:"Lafosse",        razon_social:"Plataforma Comercial Patagónica SAS / LARA S.A.", cuit:"30-71814950-5", email:"slafosse@larasa.com.ar",       telefono:"2804381310",        rubro:"Distribución de golosinas, tabaquería y artículos de kiosco", comentarios:"Ingreso por WhatsApp (Brogui). Bariloche, Río Negro. Formato: distribución. 2° CUIT informado (LARA S.A.): 30-70893055-1.", messageId:"1a23769379063908" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
