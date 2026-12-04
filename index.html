@@ -95,6 +95,13 @@ tr.row-conv:hover { background:#fff9c4; }
 .toast.show { transform:translateY(0); opacity:1; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
+.activity-log { margin:16px 32px 28px; background:#fff; border:1px solid #e5e5e5; border-radius:8px; padding:14px 18px; font-size:13px; color:#333; }
+.activity-log summary { cursor:pointer; font-weight:600; }
+.activity-log table { width:100%; border-collapse:collapse; margin-top:10px; }
+.activity-log th, .activity-log td { text-align:left; padding:6px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+.activity-log .pa { font-weight:600; color:#c62828; }
+.activity-log .pm { color:#ef6c00; }
+.activity-log .pb { color:#777; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
 </style>
 </head>
@@ -134,6 +141,29 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+<section class="activity-log" id="activityLog">
+  <details open>
+    <summary>📋 Registro diario de actividad CRM</summary>
+    <h4 style="margin:12px 0 4px">2026-12-04 · Rutina diaria (últimas 24 h) — 14 temas, 5 alta prioridad, 3 borradores creados</h4>
+    <table><thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead><tbody>
+<tr><td>ETNA Mayorista de Ferreterías (etna.mayorista@gmail.com) · NUEVO</td><td>Reclamo formal mercadería faltante – Fact. 0021-00119918 (20/11)</td><td>Reclamo</td><td class="pa">Alta</td><td>Borrador de acuse creado (pide remito + fotos). Revisar con Logística.</td></tr>
+<tr><td>Carlos Brbora (berborahogar@hotmail.com) · NUEVO</td><td>Anafe eléctrico 1 hornalla no enciende (llegó con fotos + factura)</td><td>Garantía / Falla</td><td class="pa">Alta</td><td>Borrador creado. Definir cambio o NC con Depto. Técnico.</td></tr>
+<tr><td>Ferramix 004234 vía Claudio Carpena (ventas5 – vendedor)</td><td>2 tubos de vidrio n4 (00.tubo0002) rotos – piden NC</td><td>Reclamo / NC</td><td class="pa">Alta</td><td>Borrador creado pidiendo factura/remito para NC.</td></tr>
+<tr><td>Logística – Andreani (García Federico AA0948 y otros)</td><td>Pedidos no entregados; Cristian pide que Post Venta gestione reclamos de faltantes y reunión gerencial con Andreani</td><td>Logística / Reclamo</td><td class="pa">Alta</td><td>Decidir dueño del reclamo a Andreani y pedir reunión gerencial (Gonzalo/Maximiliano tuvieron el contacto inicial).</td></tr>
+<tr><td>ICBC Mall (#347832)</td><td>Diciembre: 2 pedidos sin despachar (0% avance)</td><td>Estado de pedidos</td><td class="pa">Alta</td><td>Despachar los 2 pedidos y cargar tracking en la tienda.</td></tr>
+<tr><td>Aquaterra SMA SRL vía Marcelo Grill</td><td>Caja vacía (termo Broksol) – AA0192</td><td>Reclamo</td><td class="pm">Media</td><td>Ya respondido 3/12: NC por el termo. Confirmar que se emitió.</td></tr>
+<tr><td>Rosana Heinze (Paraná, ER)</td><td>Garantía calefón 3603 – espera reenvío</td><td>Garantía</td><td class="pm">Media</td><td>Pasar número de seguimiento del calefón nuevo apenas salga.</td></tr>
+<tr><td>COLFE SRL – Florencia (Mendoza) · NUEVO LEAD</td><td>Alta mayorista por WhatsApp – Materias primas / Distribución</td><td>Lead nuevo</td><td class="pm">Media</td><td>Agregado al CRM. Asignar a Muñoz Fossati (Mendoza).</td></tr>
+<tr><td>GASTRODOS CAP. I SEC. IV (Gastrofactory) · NUEVO</td><td>Formulario de alta de cliente – cuenta corriente, ejecutivo: Julio</td><td>Alta de cliente</td><td class="pm">Media</td><td>Cobranzas/Comercial: validar alta y crédito.</td></tr>
+<tr><td>Ronal Enrique Berti (bertironal@gmail.com) · NUEVO</td><td>Necesita quemador para olla de 70 litros</td><td>Consulta producto</td><td class="pm">Media</td><td>Responder con opción de quemador/cotización.</td></tr>
+<tr><td>Frávega</td><td>FCE 02582A00084833 – B.I. $723.748</td><td>Pago / Factura</td><td class="pb">Baja</td><td>Derivar a cuentas a pagar (ya en copia Administración).</td></tr>
+<tr><td>Nicolás Silberman (form web) / demianmsa (prueba, prueba2, prueba3)</td><td>Formularios de prueba</td><td>Test</td><td class="pb">Baja</td><td>Sin acción.</td></tr>
+<tr><td>PYF (Virginia)</td><td>Baja del servicio PYF desde 1/1 – derivado a Lucila</td><td>Proveedor</td><td class="pb">Baja</td><td>Esperar contacto de Lucila.</td></tr>
+<tr><td>Medicus (Hernán Blanco)</td><td>4º seguimiento comercial cobertura médica</td><td>Prospección externa</td><td class="pb">Baja</td><td>Opcional: responder o archivar.</td></tr>
+    </tbody></table>
+    <p style="margin-top:8px;color:#777">Nota: VENDEDORES_DIRECTOS 2.xlsx lista vendedores, no clientes; el único remitente reconocido fue ventas5@brogas.com (Carpena Claudio). El resto son clientes nuevos o no registrados.</p>
+  </details>
+</section>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
@@ -156,6 +186,7 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-03", nombre:"Florencia",            apellido:"",               razon_social:"COLFE SRL",                           cuit:"30708228385",    email:"mfgomez@chitza.com.ar",             telefono:"2616721100",        rubro:"Materias primas",                                         comentarios:"Entró por WhatsApp (Brogui). Localidad: Chitza, Mendoza. Formato: Distribución.",                     messageId:"1a23cbbde5959565" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
