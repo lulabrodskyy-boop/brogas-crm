@@ -96,6 +96,11 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.activity-log { margin:16px 32px; background:#fff; border:1px solid #e5e5e5; border-radius:8px; padding:10px 16px; font-size:12px; color:#333; overflow-x:auto; }
+.activity-log summary { cursor:pointer; font-weight:600; font-size:13px; }
+.activity-log table { width:100%; border-collapse:collapse; margin-top:8px; }
+.activity-log th, .activity-log td { border-bottom:1px solid #eee; padding:5px 6px; text-align:left; vertical-align:top; }
+.activity-log .p-alta { color:#c0392b; font-weight:600; } .activity-log .p-media { color:#d68910; font-weight:600; } .activity-log .p-baja { color:#7f8c8d; }
 </style>
 </head>
 <body>
@@ -133,7 +138,30 @@ tr.row-conv:hover { background:#fff9c4; }
     <tbody id="tbody"></tbody>
   </table>
 </div>
+<!-- ══ BITÁCORA DIARIA (actualizada por la tarea programada) ══ -->
+<div class="activity-log" id="activityLog">
+<details open>
+<summary>📋 Bitácora diaria · 2026-12-08 — 9 emails de negocio (últimas 24 h) · 3 borradores creados</summary>
+<table>
+<thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+<tbody>
+<tr><td>Viviana Ortiz (AA1058) vía Sebastián Guerra ⚠️ remitente no registrado</td><td>Reclamo Viviana Ortiz</td><td>Pago / facturación</td><td class="p-alta">Alta</td><td>Pide FA 120035 para cobrar. Borrador creado (adjuntar PDF). NC de FA 119782 al ingresar devolución Andreani.</td></tr>
+<tr><td>Evelyn Aguilar ⚠️ consumidor final</td><td>Consulta (resistencia 600 W)</td><td>Pedido — confirma compra</td><td class="p-alta">Alta</td><td>Acepta presupuesto $56.102,74, paga por transferencia. Borrador con datos bancarios (completar CBU). Presupuesto vence en 48 h hábiles.</td></tr>
+<tr><td>CROSS LIFE (cta. Barreras Victor ✓)</td><td>Fwd: cliente CROSS LIFE</td><td>Reclamo — faltante</td><td class="p-alta">Alta</td><td>Reponer sin cargo cacerola 17 cm MAR-4000 en el próximo pedido. Borrador interno a Cristian/Pedidos/Expedición.</td></tr>
+<tr><td>Carrefour Marketplace ⚠️ no registrado</td><td>Pedidos afectados OCA</td><td>Estado de pedidos</td><td class="p-media">Media-Alta</td><td>Informar cantidad de pedidos afectados por OCA (o desestimar si no usamos OCA). Requiere dato de logística.</td></tr>
+<tr><td>Tomás Bertucelli ⚠️ consumidor final</td><td>[PV-2612-0005] Garantía</td><td>Garantía / service</td><td class="p-media">Media</td><td>Cocina eléctrica, 4 hornallas no encienden. La foto muestra logo BRÖKK: verificar si es producto Brogas antes de derivar a service.</td></tr>
+<tr><td>Patricio Verdino ⚠️ lead nuevo</td><td>Formulario Mayoristas web</td><td>Lead mayorista</td><td class="p-media">Media</td><td>Cámping, Tigre (BA), CUIT 20386589942. Agregado a "Nuevos leads" — asignar vendedor (rotación BA).</td></tr>
+<tr><td>Comex interno (B. Moreno)</td><td>CANDADOS</td><td>Producto / packaging</td><td class="p-baja">Baja</td><td>Packaging CAN-HC12501 debe decir 3 llaves + traba doble (orden IM-26 09 11 Sheng Li). Validar con Diseño.</td></tr>
+<tr><td>acierto.com → juangrimaldi@</td><td>"Constancia registrada"</td><td>⚠️ Posible phishing</td><td class="p-media">Media</td><td>Falsa notificación judicial con link. No hacer clic; avisar a Juan Grimaldi y marcar como spam.</td></tr>
+<tr><td>Calvagni (personal)</td><td>Reembolso pedido 201795</td><td>No CRM</td><td class="p-baja">—</td><td>Devolución aprobada $165.000. Sin acción comercial.</td></tr>
+</tbody>
+</table>
+<div style="margin-top:6px;color:#888">Borradores viejos (05–06/12) a Evelyn Aguilar y Sebastián Guerra quedaron obsoletos: ya se respondió el 07/12. Revisar y descartar.</div>
+</details>
+</div>
+
 <div class="update-info" id="updateInfo"></div>
+
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
@@ -156,6 +184,7 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-07", nombre:"Patricio Augusto",      apellido:"Verdino",        razon_social:"Patricio Augusto Verdino",            cuit:"20386589942",    email:"verdino.patricio@gmail.com",        telefono:"1165854062",        rubro:"Cámping",                                                 comentarios:"Tigre, Buenos Aires · Venta al público",                                                    messageId:"1a25204ff6439f39" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
