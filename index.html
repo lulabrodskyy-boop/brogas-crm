@@ -96,6 +96,15 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.activity-log { max-width:1400px; margin:18px auto 40px; padding:0 16px; }
+.activity-log h2 { font-size:16px; margin-bottom:10px; }
+.log-entry { background:#fff; border-radius:10px; padding:14px 18px; box-shadow:0 1px 4px rgba(0,0,0,.08); margin-bottom:12px; overflow-x:auto; }
+.log-entry h3 { font-size:14px; margin-bottom:8px; }
+.log-entry table { width:100%; border-collapse:collapse; font-size:12.5px; }
+.log-entry th, .log-entry td { text-align:left; padding:6px 8px; border-bottom:1px solid #eee; vertical-align:top; }
+.log-entry .pri-alta { color:#c62828; font-weight:700; }
+.log-entry .pri-media { color:#e65100; font-weight:600; }
+.log-entry .pri-baja { color:#2e7d32; }
 </style>
 </head>
 <body>
@@ -134,6 +143,32 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+<section class="activity-log" id="activityLog">
+  <h2>📋 Registro de actividad diaria</h2>
+  <div class="log-entry" id="log-2026-12-10">
+    <h3>10/12/2026 · Rutina diaria CRM (emails últimas 24 h)</h3>
+    <table>
+      <thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>Rosana V. Heinze (consumidor final) · no registrado</td><td>Garantía calefón 3603 – reclama plazo de envío</td><td>Estado de pedido / reclamo</td><td class="pri-alta">Alta</td><td>Reemplazo prometido el 03/12 sin tracking. Borrador de respuesta creado; confirmar despacho con logística y enviar seguimiento.</td></tr>
+        <tr><td>ICBC Mall (Aper) · no registrado</td><td>Estado de entrega pedidos Dic #347832</td><td>Estado de pedido</td><td class="pri-alta">Alta</td><td>17 de 19 pedidos sin despachar, 0% entregados. Borrador de respuesta creado; despachar y cargar tracking.</td></tr>
+        <tr><td>Cuñà (Agustina Irureta) · nuevo</td><td>Consulta mayorista – 65 planchas biferas</td><td>Consulta de producto / pedido</td><td class="pri-alta">Alta</td><td>Pedido corporativo concreto. Borrador de respuesta creado; cotizar y asignar vendedor.</td></tr>
+        <tr><td>Martín Salaberry (consumidor final) · no registrado</td><td>Consulta técnica de seguridad – Anafe 465M</td><td>Consulta técnica / seguridad</td><td class="pri-alta">Alta</td><td>Manual con diámetros contradictorios (24 vs 26 cm). Borrador de respuesta (acuse) creado; validar con área técnica.</td></tr>
+        <tr><td>Ferramix (004234) vía Claudio Carpena (ventas5 – vendedor registrado)</td><td>Reclamo 2 tubos de vidrio n4 rotos</td><td>Reclamo / nota de crédito</td><td class="pri-alta">Alta</td><td>Factura recibida 09/12; Mónica indica pedir remitos a Carugati. Decidir emisión de NC.</td></tr>
+        <tr><td>Caceres Hugo y Brugna Jorge (A01177)</td><td>Faltante Andreani CAS-6227769-K7L8D3</td><td>Reclamo logística / NC</td><td class="pri-media">Media</td><td>Rosa Bigata pidió NC a Andreani por art. 6145 x2. Seguir respuesta.</td></tr>
+        <tr><td>Mitesani SAS (Distribuidora MTM) · nuevo</td><td>Alta de cliente – consulta estado</td><td>Alta de cuenta</td><td class="pri-media">Media</td><td>Solicitud del 19/11 aún pendiente; Eduardo Costabile reclama avance. Definir apertura de cta. cte.</td></tr>
+        <tr><td>Aislahogar · nuevo</td><td>Nuevo cliente mayorista (WhatsApp)</td><td>Lead</td><td class="pri-media">Media</td><td>Agregado a Nuevos leads; asignar vendedor.</td></tr>
+        <tr><td>Coop. Lealtad y Compromiso · nuevo</td><td>Nuevo cliente mayorista (WhatsApp)</td><td>Lead</td><td class="pri-media">Media</td><td>Agregado a Nuevos leads; asignar vendedor.</td></tr>
+        <tr><td>LEDFORCE · nuevo</td><td>Nuevo cliente mayorista (WhatsApp)</td><td>Lead</td><td class="pri-media">Media</td><td>Agregado a Nuevos leads; email mal cargado (gmail,com) — verificar.</td></tr>
+        <tr><td>María Olivaro (consumidor final)</td><td>Repuesto llave selectora – cocina CEL-005</td><td>Consulta de producto (repuesto)</td><td class="pri-media">Media</td><td>Verificar código 102991 y cotizar envío a CABA.</td></tr>
+        <tr><td>María (PV-2612-0009)</td><td>Farol GL-414 no entra en cartucho 466-1</td><td>Consulta técnica</td><td class="pri-media">Media</td><td>Confirmar compatibilidad desde Postventa.</td></tr>
+        <tr><td>Luca Longo (vendedor registrado) – PV-2612-0006</td><td>2 sopletes 2702 a service</td><td>Garantía / service</td><td class="pri-baja">Baja</td><td>Coordinar recepción en service.</td></tr>
+        <tr><td>"decoraciones muy" (PV-2612-0008)</td><td>Termo Broksol Duo no conserva calor</td><td>Garantía</td><td class="pri-baja">Baja</td><td>Sin comprobante; evaluar por fotos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
@@ -156,6 +191,10 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-09", nombre:"Bruno Gabriel",          apellido:"Príncipe",       razon_social:"Aislahogar",                          cuit:"20370760986",    email:"B.principe@hotmail.com",            telefono:"3364257930",        rubro:"Ferretería",                                              comentarios:"Ingresó por WhatsApp (Brogui). San Nicolás de los Arroyos, BA. Formato: Distribución",                    messageId:"1a25d320d0cd52d4" },
+  { fecha:"2026-12-09", nombre:"Agustina",               apellido:"Irureta",        razon_social:"Cuñà",                                cuit:"27361697230",    email:"agus@cunia.com.ar",                 telefono:"1156916048",        rubro:"Regalos corporativos",                                    comentarios:"Necesita comprar 65 planchas biferas para regalo corporativo. Ituzaingó, BA. Borrador de respuesta creado 10/12", messageId:"1a25c99a4b272367" },
+  { fecha:"2026-12-09", nombre:"Victor F",               apellido:"Valenzuela",     razon_social:"Cooperativa de Trabajo Agrícola Lealtad y Compromiso Ltda.", cuit:"30-71752715-8", email:"victor.mejoratucalidaddevida@gmail.com", telefono:"1150476328", rubro:"Producción de jugos de frutas (vidrio y PET retornable)", comentarios:"Ingresó por WhatsApp (Brogui). Malvinas Argentinas, BA. Formato: Distribución",              messageId:"1a25c685c4ba599f" },
+  { fecha:"2026-12-09", nombre:"Carolina",               apellido:"",               razon_social:"LEDFORCE",                            cuit:"23371712054",    email:"carobenincasa@gmail.com",           telefono:"1130451796",        rubro:"Camping, aire libre y equipamiento 4x4",                  comentarios:"Ingresó por WhatsApp (Brogui). Devoto, CABA. Email llegó como 'gmail,com' (corregido, verificar)",        messageId:"1a25ad98af574493" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
