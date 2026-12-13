@@ -96,6 +96,10 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.activity-log { margin:16px 32px; padding:14px 18px; background:#fff; border:1px solid #eee; border-radius:8px; font-size:13px; }
+.activity-log h3 { margin:0 0 8px; font-size:14px; }
+.activity-log table { width:100%; border-collapse:collapse; }
+.activity-log td, .activity-log th { text-align:left; padding:4px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
 </style>
 </head>
 <body>
@@ -132,6 +136,18 @@ tr.row-conv:hover { background:#fff9c4; }
     <thead><tr id="thead"></tr></thead>
     <tbody id="tbody"></tbody>
   </table>
+</div>
+<div class="activity-log" id="activityLog">
+  <h3>📋 Registro de actividad diaria</h3>
+  <details open><summary><b>2026-12-13</b> — 4 emails de negocio (últimas 24 h), 2 borradores creados</summary>
+  <table>
+    <tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr>
+    <tr><td>Rosalía Kovach (rouxy70@gmail.com) — nuevo</td><td>Orden #1680188962386-02</td><td>Reclamo / producto defectuoso (linterna)</td><td>ALTA</td><td>Borrador de respuesta creado: pedir fotos, factura y dirección para cambio</td></tr>
+    <tr><td>SANITARIOS BORGAS SRL AA0569 (vía Julio Bramajo, interno)</td><td>Devolución</td><td>Devolución pendiente desde abril (anafe 8100BA, cabeza reg. 4029, regulador 2m — pérdida)</td><td>ALTA</td><td>Borrador de respuesta creado: coordinar retiro con logística</td></tr>
+    <tr><td>María Natalia Ferreyra — Electrónica e importados (nuevo)</td><td>Nuevo cliente mayorista</td><td>Lead mayorista (Dolores, BA)</td><td>MEDIA</td><td>Agregado a leads del CRM; asignar vendedor y contactar</td></tr>
+    <tr><td>Marcelo Lizarazu (cotdeville@gmail.com) — nuevo</td><td>Consulta Repuestos</td><td>Consulta de repuesto (válvula de ducha de jardín)</td><td>MEDIA</td><td>Verificar stock/precio del repuesto y responder</td></tr>
+  </table>
+  </details>
 </div>
 <div class="update-info" id="updateInfo"></div>
 <div class="toast" id="toast"></div>
@@ -182,7 +198,8 @@ const leads = [
   { fecha:"2026-03-20", nombre:"Bautista",               apellido:"Bugnon",         razon_social:"Bugnon bautista",                     cuit:"20-47768729-7",  email:"davorsantafe@gmail.com",            telefono:"3425261035",        rubro:"Ferretería",                                              comentarios:"",                                                                                                        messageId:"19d0b2bf22c2b95e" },
   { fecha:"2026-03-20", nombre:"Manuel",                 apellido:"",               razon_social:"Joacin",                              cuit:"30690750186",    email:"deazevedoloureiromanuel@gmail.com", telefono:"1180590940",        rubro:"Artículos del hogar y camping",                           comentarios:"",                                                                                                        messageId:"19d0b1a73ecd37f7" },
   { fecha:"2026-03-19", nombre:"Oscar Daniel",           apellido:"González",       razon_social:"INSUMOS ODG",                         cuit:"20352277860",    email:"insumosodg@gmail.com",              telefono:"1131674501",        rubro:"Distribuidor",                                            comentarios:"",                                                                                                        messageId:"19d065156a580a4e" },
-  { fecha:"2026-03-19", nombre:"Carlos",                 apellido:"Cafferata",      razon_social:"CEC SA",                              cuit:"30619256634",    email:"cafferata@cecsa.com.ar",            telefono:"1144730562",        rubro:"Supermercados",                                           comentarios:"Interesado en gas para encendedores. Precio y compras mínimas.",                                          messageId:"19d04a24fa207bff" }
+  { fecha:"2026-03-19", nombre:"Carlos",                 apellido:"Cafferata",      razon_social:"CEC SA",                              cuit:"30619256634",    email:"cafferata@cecsa.com.ar",            telefono:"1144730562",        rubro:"Supermercados",                                           comentarios:"Interesado en gas para encendedores. Precio y compras mínimas.",                                          messageId:"19d04a24fa207bff" },
+  { fecha:"2026-12-12", nombre:"María Natalia",          apellido:"Ferreyra",       razon_social:"Electrónica e importados",            cuit:"23238016924",    email:"natalia.ferreyra439@gmail.com",     telefono:"2245517984",        rubro:"Venta de artículos importados",                           comentarios:"Ingresó por WhatsApp (Brogui). Dolores, Buenos Aires. Formato: venta al público.",                         messageId:"1a26a98e3f8ef0c9" },
 ];
 
 // ══════════════════════════════════════════════════════════════
