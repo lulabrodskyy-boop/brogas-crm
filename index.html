@@ -134,6 +134,35 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+<!-- ══════════ REGISTRO DIARIO (rutina CRM) ══════════ -->
+<style>
+.crmlog { margin:18px 32px 40px; background:#fff; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.08); padding:16px 20px; overflow-x:auto; }
+.crmlog h2 { font-size:16px; margin:0 0 10px; }
+.crmlog h3 { font-size:13px; margin:14px 0 6px; color:#555; }
+.crmlog table { width:100%; border-collapse:collapse; font-size:12px; }
+.crmlog th, .crmlog td { border-bottom:1px solid #eee; padding:6px 8px; text-align:left; vertical-align:top; }
+.crmlog .alta { color:#c0392b; font-weight:600; } .crmlog .media { color:#d68910; font-weight:600; } .crmlog .baja { color:#7f8c8d; }
+.crmlog p { font-size:12px; color:#666; margin:6px 0; }
+</style>
+<div class="crmlog" id="crmLog">
+  <h2>📋 Registro diario de actividad</h2>
+  <!-- LOG-ENTRIES: agregar nuevas entradas debajo de esta línea (más reciente primero) -->
+  <h3>14/12/2026 — 7 emails de trabajo (últimas 24 h) · 3 borradores creados</h3>
+  <table>
+    <thead><tr><th>Cliente / Remitente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+    <tbody>
+      <tr><td>Mena Noemí Paulina (AA1045) — vía Rosa Bigata (interno)</td><td>Mail de Mena Noemí Paulina</td><td>Reclamo / pedido no entregado</td><td class="alta">Alta</td><td>Rosa pasó el mail del cliente. <b>Borrador creado</b> al cliente avisando reenvío en preparación.</td></tr>
+      <tr><td>Mena Noemí Paulina (AA1045) — vía Logística (interno)</td><td>Pedido no entregado por Andreani</td><td>Estado de pedido</td><td class="alta">Alta</td><td>Logística espera que Rosa lo ponga en armado y salga el remito. Seguir con Rosa.</td></tr>
+      <tr><td>Viale Leandro Andrés (AA0055) — vía Logística (interno)</td><td>Reenvío pedido no entregado</td><td>Estado de pedido</td><td class="alta">Alta</td><td>Respondieron solo con el seguimiento original. <b>Borrador creado</b> pidiendo confirmar reenvío y nuevo tracking.</td></tr>
+      <tr><td>Taos Adrogué (Lorena Zerbi) — vía Logística (interno)</td><td>Cambio BIO-02</td><td>Reclamo / producto incompleto</td><td class="alta">Alta</td><td>Sin stock de la pieza, sin fecha. <b>Borrador creado</b> pidiendo ETA o cambio de unidad completa.</td></tr>
+      <tr><td>Lautaro Colovini — vía Rosa Bigata (interno)</td><td>Venta repuesto tapa 04.TAP-BOT650NE</td><td>Consulta de producto</td><td class="media">Media</td><td>Rosa respondió al cliente: sin stock. Evaluar ofrecer alternativa o fecha de reposición.</td></tr>
+      <tr><td>GlobalTec (Concepción, Tucumán) — <i>nuevo, no está en VENDEDORES_DIRECTOS</i></td><td>Re: Invitación Servicio Técnico Oficial</td><td>Alta de service técnico</td><td class="media">Media</td><td>Acepta sumarse. Pide marcas/líneas, tipo de servicios, honorarios, procedimiento de garantías y requisitos de alta. Enviar propuesta.</td></tr>
+      <tr><td>New Machine — <i>nuevo, no está en VENDEDORES_DIRECTOS</i></td><td>Re: Invitación Servicio Técnico Oficial</td><td>Alta de service técnico</td><td class="baja">Baja</td><td>Taller de máquinas a explosión; pregunta si hay productos de ese rubro. Responder si aplica.</td></tr>
+    </tbody>
+  </table>
+  <p>⚠️ Invitaciones a service técnico con entrega demorada (mailer-daemon): simarmaquinas@gmail.com, lvmaquinas@lvmaquinas.com.ar, latorre@arnet.com.ar, sumimaqexpress@fibertel.com.ar, mingoed28@gimail.com (posible error de tipeo: “gimail”). Verificar direcciones.</p>
+  <p>📌 Pendiente fuera de ventana: lead mayorista por WhatsApp del 12/12 — María Natalia Ferreyra, “Electrónica e importados”, Dolores (Bs. As.). Aún no cargado en la lista de leads.</p>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
