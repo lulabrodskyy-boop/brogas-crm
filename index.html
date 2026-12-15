@@ -133,6 +133,35 @@ tr.row-conv:hover { background:#fff9c4; }
     <tbody id="tbody"></tbody>
   </table>
 </div>
+<div class="activity-log" id="activityLog" style="max-width:1400px;margin:24px auto;padding:0 16px;font-size:13px;">
+  <h2 style="font-size:16px;margin-bottom:10px;">📋 Registro de actividad diaria</h2>
+  <!-- LOG-ENTRIES: agregar entradas nuevas arriba -->
+  <details open style="background:#fff;border-radius:8px;padding:12px 16px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow-x:auto;">
+    <summary style="font-weight:700;cursor:pointer;">15/12/2026 — 17 temas comerciales revisados · 4 prioridad alta · 3 borradores · 1 lead nuevo</summary>
+    <table style="width:100%;border-collapse:collapse;margin-top:10px;">
+      <thead><tr style="text-align:left;border-bottom:1px solid #ddd;"><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>Provincia NET (Provincia Compras)</td><td>AVISO DE MORA V00421</td><td>Pago</td><td>🔴 Alta</td><td>Borrador de respuesta creado; administración debe regularizar facturas vencidas (interés moratorio diario)</td></tr>
+        <tr><td>Naldo Lombardi — Suc. La Rioja</td><td>Ticket PV 600000054510 (Bustamante)</td><td>Reclamo</td><td>🔴 Alta</td><td>Borrador creado; Servicio Técnico debe autorizar cambio</td></tr>
+        <tr><td>Loyato Laureano (vía Carpena — vendedor reconocido)</td><td>Tapa rota TER-VAS1200AZ</td><td>Reclamo</td><td>🔴 Alta</td><td>Borrador a Claudio + Expedición: enviar tapa con pedido nuevo</td></tr>
+        <tr><td>Duran Pesca y Camping SRL ⚠️ no identificado</td><td>WhatsApp: no puede contactar a su corredor</td><td>Contacto / cuenta</td><td>🔴 Alta</td><td>Contactar a Alejandra por WhatsApp (+54 9 11 5798-2707); identificar corredor. Sin email → sin borrador</td></tr>
+        <tr><td>Bakeano — Keysser Marrero 🆕</td><td>Form mayoristas (Córdoba, Camping)</td><td>Lead nuevo</td><td>🟡 Media</td><td>Agregado a leads; asignar vendedor</td></tr>
+        <tr><td>Viale Leandro (AA0055)</td><td>Andreani faltante / no entregado</td><td>Pedido</td><td>🟡 Media</td><td>Rosa pidió N/C a Andreani (CAS-6368896); confirmar reenvío</td></tr>
+        <tr><td>Mendieta</td><td>Andreani entrega demorada</td><td>Pedido</td><td>🟡 Media</td><td>Coordinar retorno sin cargo con Andreani</td></tr>
+        <tr><td>Carolina Lucero (Provincia Compras)</td><td>Garantía plancha PLA002</td><td>Garantía</td><td>🟡 Media</td><td>E-commerce ofrece gestionar reemplazo — decidir</td></tr>
+        <tr><td>Watxas</td><td>Propuesta post-reunión</td><td>Alianza</td><td>🟡 Media</td><td>Revisar materiales enviados</td></tr>
+        <tr><td>Punto Gardenia</td><td>Servicio Técnico Oficial</td><td>Alianza</td><td>🟡 Media</td><td>Responder próximos pasos</td></tr>
+        <tr><td>Lautaro Colovini</td><td>Repuesto tapa 04.TAP-BOT650NE</td><td>Consulta producto</td><td>🟡 Media</td><td>Confirmar si reingresa stock</td></tr>
+        <tr><td>Unión Ferretera SA</td><td>Faltante 1450 (PV-2611-0007)</td><td>Pedido</td><td>🟢 Baja</td><td>Entrega 15/12 con pedido nuevo; Rosa genera N/C</td></tr>
+        <tr><td>Taos Adrogué (Lorena Zerbi)</td><td>Cambio BIO-02</td><td>Pedido</td><td>🟢 Baja</td><td>BIO-02 sale hoy con Andreani</td></tr>
+        <tr><td>Pollini Julián (A02767)</td><td>Nota de crédito</td><td>Pago</td><td>🟢 Baja</td><td>Noelia genera N/C</td></tr>
+        <tr><td>Postventa consumidor final</td><td>PV-2612-0007 / 0012 / 0013</td><td>Garantía</td><td>🟢 Baja</td><td>Revisar en Brogui</td></tr>
+        <tr><td>Andreani (proveedor)</td><td>Ajuste tarifa +7% desde 1/12</td><td>Info</td><td>🟢 Baja</td><td>Informativo</td></tr>
+        <tr><td>Rebotes de outreach</td><td>5 emails no entregados</td><td>Datos</td><td>🟢 Baja</td><td>Corregir: mingoed28@gimail.com (typo), latorre@arnet.com.ar, sumimaqexpress@fibertel.com.ar, lvmaquinas@lvmaquinas.com.ar, simarmaquinas@gmail.com (casilla llena)</td></tr>
+      </tbody>
+    </table>
+  </details>
+</div>
 <div class="update-info" id="updateInfo"></div>
 <div class="toast" id="toast"></div>
 
@@ -156,6 +185,7 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-14", nombre:"Keysser",              apellido:"Marrero",        razon_social:"Bakeano",                             cuit:"20962583521",    email:"k27marrero@gmail.com",              telefono:"3512120095",        rubro:"Camping",                                                 comentarios:"Córdoba Capital (Córdoba) — Venta al público. Form web mayoristas 14/12 18:13.",  messageId:"1a27666f35885465" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
