@@ -96,6 +96,15 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.log-wrap { padding:6px 32px 28px; }
+.log-wrap h2 { font-size:15px; color:#1a1a2e; margin:10px 0 8px; }
+.log-entry { background:white; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,.07); padding:14px 16px; margin-bottom:12px; overflow-x:auto; }
+.log-entry h3 { font-size:13px; margin-bottom:6px; color:#0f3460; }
+.log-entry p { font-size:12px; color:#555; margin-bottom:8px; }
+.log-entry table { box-shadow:none; border-radius:0; }
+.log-entry td, .log-entry th { font-size:11.5px; padding:6px 8px; white-space:normal; }
+.pri-alta { color:#c62828; font-weight:700; } .pri-media { color:#e65100; font-weight:700; } .pri-baja { color:#2e7d32; font-weight:700; }
+@media (max-width:600px){ .log-wrap{padding:6px 16px 24px;} }
 </style>
 </head>
 <body>
@@ -134,6 +143,38 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+
+<div class="log-wrap" id="bitacora">
+  <h2>📋 Bitácora diaria</h2>
+  <!-- LOG_ENTRIES: las nuevas entradas se agregan debajo de esta línea -->
+  <div class="log-entry">
+    <h3>16/12/2026 — Rutina CRM (correos del 15/12 09:00 al 16/12 09:00, hora AR)</h3>
+    <p>~85 correos nuevos; ~35 de negocio. 11 borradores de respuesta creados en Gmail (prioridad alta). 3 leads mayoristas nuevos cargados. ⚠ = remitente no encontrado en VENDEDORES_DIRECTOS 2.xlsx ni en los leads.</p>
+    <table><thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead><tbody>
+      <tr><td>Rosana Heinze (consumidor final)</td><td>Calefón garantía: está en Andreani Paraná, no entregado por teléfono mal cargado</td><td>Entrega / reclamo</td><td class="pri-alta">Alta</td><td>Borrador de respuesta creado; reclamar a Andreani Paraná (seg. 400400009194597)</td></tr>
+      <tr><td>Hernán Axelrad (consumidor final) [PV-2612-0012]</td><td>Pide hablar por teléfono (11 6665-3621) por cambio de anafe</td><td>Garantía</td><td class="pri-alta">Alta</td><td>Borrador creado; llamarlo hoy</td></tr>
+      <tr><td>GRAPES SRL – Jorge de la Torre ⚠ remitente nuevo</td><td>Pedido salido 30/11 no recibido (Río Gallegos)</td><td>Entrega demorada</td><td class="pri-alta">Alta</td><td>Borrador creado; Logística reclama al transporte</td></tr>
+      <tr><td>Cavanna Silvia (002660) – vía Paula Arentsen</td><td>4.º reclamo: despachado 20/11 sin entregar; riesgo de rechazo</td><td>Entrega demorada / queja</td><td class="pri-alta">Alta</td><td>Borrador creado; pedir estado a Cristian, evaluar reenvío</td></tr>
+      <tr><td>Reynoso (AA1039) – vía Romina Zanier</td><td>Pedido retenido en Andreani sin movimiento; urgente</td><td>Entrega demorada / queja</td><td class="pri-alta">Alta</td><td>Borrador creado; pedir nº de seguimiento</td></tr>
+      <tr><td>Autoservicio Emanuel SRL – vía Matías Gauna ⚠ vendedor no listado</td><td>Pedido 2 semanas en Venado Tuerto, cliente en Canals (Cba)</td><td>Entrega demorada</td><td class="pri-alta">Alta</td><td>Borrador creado; pedir nº de seguimiento (llegó 2 veces)</td></tr>
+      <tr><td>Quesada Gabriel – vía José M. Ferreyra</td><td>Despachado 03/12 sin entregar (seg. 400400009179175)</td><td>Entrega demorada</td><td class="pri-alta">Alta</td><td>Borrador creado; sumar al reclamo Andreani</td></tr>
+      <tr><td>Fioriti Garaban (AA0686) – vía Claudio Carpena</td><td>Facturado 24/11, no recibido</td><td>Entrega demorada</td><td class="pri-alta">Alta</td><td>Borrador creado; pedir seguimiento a Cristian</td></tr>
+      <tr><td>Ferramix (004234) – vía Claudio Carpena</td><td>Necesita la NC para cobrarle un pago al cliente</td><td>Pago / NC</td><td class="pri-alta">Alta</td><td>Borrador creado; pedir NC a Mónica Sdrech</td></tr>
+      <tr><td>De Sa María Graciela (031656) – vía Romina Zanier</td><td>3 productos con falla (colchón, Cool Mug, soplete 2706)</td><td>Reclamo producto</td><td class="pri-alta">Alta</td><td>Borrador creado; pedir factura y fotos</td></tr>
+      <tr><td>Etcheverry Patricia (A03506) – Marcelo Grill ⚠ remitente nuevo</td><td>MES-10 llegó marcada y con manchas (usada)</td><td>Reclamo producto</td><td class="pri-alta">Alta</td><td>Borrador creado; gestionar cambio</td></tr>
+      <tr><td>Brogui / YCloud (sistema)</td><td>URGENTE: WhatsApp +5491130715056 desconectado de la plataforma</td><td>Operativo</td><td class="pri-alta">Alta</td><td>Atender desde app WA Business; coordinar reconexión (sin borrador)</td></tr>
+      <tr><td>Julio Bramajo – Sanitarios Borgas (AA0569) / Florida Camping</td><td>Devolución de abril sin factura; Florida Camping desiste</td><td>Devolución</td><td class="pri-media">Media</td><td>Definir criterio sin factura</td></tr>
+      <tr><td>Lorena Zerbi – Taos Adrogué</td><td>No puede hacer NC de parrillas (las compró en otro lado)</td><td>Devolución / NC</td><td class="pri-media">Media</td><td>Responder alternativa</td></tr>
+      <tr><td>Expedición – Viale (AA0055), Dimmer (A01772), Maxera (100456)</td><td>Remito sin 6148/6149; devolución Dimmer recibida; cambio An-02-pbl</td><td>Logística interna</td><td class="pri-media">Media</td><td>Confirmar pedido de 6148/6149 y NC Dimmer</td></tr>
+      <tr><td>Andreani – Joaquín Herrera</td><td>Pide nº de envío de los casos demorados</td><td>Logística</td><td class="pri-media">Media</td><td>Juntar seguimientos de los casos de arriba y enviarlos</td></tr>
+      <tr><td>Logística – AA1045 (Noemí)</td><td>Reenvío sale mañana, seg. 400400009310340</td><td>Estado de pedido</td><td class="pri-baja">Baja</td><td>Avisar a la clienta el seguimiento</td></tr>
+      <tr><td>Evelyn Aguilar</td><td>Pasó teléfono 1122424229 para entrega/pago de la resistencia</td><td>Venta repuesto</td><td class="pri-baja">Baja</td><td>Rosa coordina</td></tr>
+      <tr><td>Aron Martínez ⚠ remitente nuevo</td><td>Consulta instalación anafe 8202 sobre granito con microondas debajo</td><td>Consulta producto</td><td class="pri-media">Media</td><td>Responder consulta técnica</td></tr>
+      <tr><td>Servicio técnico – Codechip, Ferretear, Electromec LR, Bobinados Anis, Gibeva</td><td>Interesados en ser servicio técnico oficial</td><td>Alianzas</td><td class="pri-media">Media</td><td>Enviar requisitos y datos de alta</td></tr>
+      <tr><td>Leads mayoristas: Antonio Di Pietro, Mercedario Outdoors, Ehwaz company sas</td><td>Altas nuevas (WhatsApp / web)</td><td>Nuevo lead</td><td class="pri-media">Media</td><td>Cargados en ‘Nuevos leads’; asignar vendedor</td></tr>
+    </tbody></table>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
@@ -156,6 +197,9 @@ tr.row-conv:hover { background:#fff9c4; }
 //  LEADS (hardcoded — se agregan nuevos desde Gmail/Sheet)
 // ══════════════════════════════════════════════════════════════
 const leads = [
+  { fecha:"2026-12-15", nombre:"Antonio",              apellido:"Di Pietro",      razon_social:"Antonio Di Pietro",                   cuit:"20-11433747-2",  email:"Supervendedor2016@gmail.com",       telefono:"1169514150",        rubro:"Artículos para el hogar",                                 comentarios:"Alta por WhatsApp (Brogui). José León Suárez, Bs.As. Formato: Distribución.",                           messageId:"1a27a6677c34ffda" },
+  { fecha:"2026-12-15", nombre:"Alfredo Luciano",      apellido:"Palacios Saavedra", razon_social:"Mercedario Outdoors",               cuit:"20306229843",    email:"mercedariooutdoors@gmail.com",      telefono:"02213142505",       rubro:"Montaña, Camping, Aventura",                              comentarios:"Buscan proveedores de gas butano, formato tubo y bombona. La Plata. Venta al público.",                  messageId:"1a27a1efc8182087" },
+  { fecha:"2026-12-15", nombre:"Nicolas Andres",       apellido:"Amieva",         razon_social:"Ehwaz company sas",                   cuit:"30717278077",    email:"parabellumoutdoor@gmail.com",       telefono:"2212269598",        rubro:"Armería",                                                 comentarios:"Alta por WhatsApp (Brogui). La Plata. Venta al público. WhatsApp +5492216045326.",                       messageId:"1a279fef8c4a0198" },
   { fecha:"2026-04-08", nombre:"Carlos",               apellido:"",               razon_social:"Carlos Rusconi",                      cuit:"20341773238",    email:"pumbacespedyriegos@gmail.com",      telefono:"3460694740",        rubro:"Jardin",                                                  comentarios:"",                                                                                                        messageId:"19d6cfcb5b9c1e57" },
   { fecha:"2026-04-07", nombre:"Gabriel",              apellido:"Cleppe",         razon_social:"Casa ferraro",                        cuit:"20237751524",    email:"gabycleppe@gmail.com",              telefono:"2323532448",        rubro:"Venta de repuestos y artefactos a gas",                   comentarios:"",                                                                                                        messageId:"19d69bf585aefc37" },
   { fecha:"2026-04-06", nombre:"Matias Guillermo",      apellido:"Cruz",           razon_social:"Matías Guillermo Cruz",               cuit:"20319360035",    email:"matiascruz_g@hotmail.com",          telefono:"3884544634",        rubro:"Pintureria",                                              comentarios:"",                                                                                                        messageId:"19d6534ad69d2f60" },
