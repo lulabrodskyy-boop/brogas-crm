@@ -134,6 +134,43 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+
+<!-- ══════════ REGISTRO DE ACTIVIDAD (rutina diaria CRM) ══════════ -->
+<style>
+.actlog { margin:18px 32px 32px; background:white; border-radius:10px; box-shadow:0 1px 4px rgba(0,0,0,.08); padding:16px 20px; }
+.actlog h2 { font-size:16px; color:#0f3460; margin-bottom:10px; }
+.actlog details { border-top:1px solid #eee; padding:10px 0; }
+.actlog summary { cursor:pointer; font-weight:600; font-size:13.5px; }
+.actlog .wrap { overflow-x:auto; }
+.actlog table { width:100%; border-collapse:collapse; font-size:12.5px; margin-top:8px; }
+.actlog th, .actlog td { text-align:left; padding:6px 8px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+.actlog th { background:#f5f7ff; color:#0f3460; }
+.actlog .p-alta { color:#c62828; font-weight:700; } .actlog .p-media { color:#e65100; font-weight:700; } .actlog .p-baja { color:#2e7d32; font-weight:700; }
+.actlog p { font-size:12.5px; margin:4px 0; }
+@media (max-width:600px){ .actlog { margin:16px; padding:12px; } }
+</style>
+<section class="actlog" id="activityLog">
+  <h2>📋 Registro de actividad</h2>
+  <!-- LOG-ENTRIES: agregar nuevas entradas debajo de esta línea (más reciente primero) -->
+  <details open>
+    <summary>2026-12-19 — Rutina diaria (ventana 18/12 12:00 → 19/12 12:00 UTC)</summary>
+    <p><b>Nuevos leads del formulario Mayoristas:</b> 0 en las últimas 24 h (últimos recibidos: Natalia Jessica Pedraza, 17/12, y Federico Dos Santos Bauer / Home ABC, 18/12 01:50 UTC; ninguno de los dos figura todavía en la tabla de leads).</p>
+    <p><b>Cruce con VENDEDORES_DIRECTOS 2.xlsx:</b> el archivo lista vendedores, no clientes. Remitente reconocido: corporativas@brogas.com (Arentsen Paula Ingrid). Cliente externo sin registro en el archivo: Lorena Zerbi (Taos Adrogué, AA0881), que es cliente existente pero no figura en el listado.</p>
+    <div class="wrap"><table>
+      <thead><tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr></thead>
+      <tbody>
+        <tr><td>Taos Adrogué (AA0881), Lorena Zerbi</td><td>Re: Reclamos..... / Bulto faltante pedido 59060</td><td>Reclamo: entrega incompleta + nota de crédito</td><td class="p-alta">Alta</td><td>Borrador de respuesta creado. Bulto 7/15 (7 palas 6055) sigue en tránsito; reclamo Andreani CAS-6491978-W1C8Y4. Logística sugiere NC + nuevo pedido. <b>Decidir</b> si se cambian las parrillas 6220 por hornos pizzeros a precio de lista de noviembre.</td></tr>
+        <tr><td>Cavanna Silvia (002660), vía Paula Arentsen</td><td>Reclamo Andreani, envío 400400009033117</td><td>Reclamo: pedido demorado (4.º reclamo)</td><td class="p-alta">Alta</td><td>Borrador de respuesta a Paula creado. Andreani reconoce la demora operativa. Riesgo de que el cliente rechace el pedido.</td></tr>
+        <tr><td>Provincia NET (finanzas)</td><td>Débito automático FACA0000800075091</td><td>Pago</td><td class="p-alta">Alta</td><td>Débito de $878.261,88 (17/11) por factura vencida. Que Administración verifique que no haya un pago duplicado.</td></tr>
+        <tr><td>ICBC Mall (marketplace)</td><td>Estado de entregas dic. #347832 / nov. #347091</td><td>Estado de pedidos</td><td class="p-media">Media</td><td>Diciembre: 41 pedidos, 51,2 % entregados, 7 sin despachar (eran 2 el 17/12). Noviembre: 96 %, 1 pendiente. Despachar y cargar el tracking.</td></tr>
+        <tr><td>Autoservicio Emanuel, vía Matías Gauna</td><td>Pedido no entregado</td><td>Estado de pedido</td><td class="p-baja">Baja</td><td>Resuelto: el vendedor confirma que se entregó.</td></tr>
+        <tr><td>Tecnogas SRL (A00716)</td><td>NC A 0021-00035695 por DEV 0077</td><td>Nota de crédito</td><td class="p-baja">Baja</td><td>Resuelto: Facturación emitió la NC y se la envió al cliente.</td></tr>
+        <tr><td>Interno / proveedores</td><td>Ingreso importados, ExpoFerretera 2027, garpa.ar, Zevri</td><td>Información / ofertas</td><td class="p-baja">Baja</td><td>Solo informativo; no requiere acción comercial urgente.</td></tr>
+      </tbody>
+    </table></div>
+    <p><b>Borradores de Gmail creados:</b> 2 (Lorena Zerbi / Taos Adrogué; Paula Arentsen / Cavanna). El de Taos tiene un campo [COMPLETAR] para la decisión sobre las parrillas.</p>
+  </details>
+</section>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
