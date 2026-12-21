@@ -96,6 +96,13 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.activity-log { margin:16px 32px 32px; background:#fff; border-radius:8px; padding:16px 20px; box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:13px; }
+.activity-log h2 { font-size:15px; margin:0 0 10px; }
+.activity-log .entry { border-top:1px solid #eee; padding:10px 0; }
+.activity-log .entry h3 { font-size:13px; margin:0 0 6px; color:#333; }
+.activity-log table { width:100%; border-collapse:collapse; font-size:12px; }
+.activity-log th, .activity-log td { text-align:left; padding:5px 6px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+.activity-log .pa { color:#c0392b; font-weight:700; } .activity-log .pm { color:#d68910; font-weight:700; } .activity-log .pb { color:#7f8c8d; }
 </style>
 </head>
 <body>
@@ -134,6 +141,20 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+
+<!-- ══════ REGISTRO DE ACTIVIDAD (rutina diaria CRM) ══════ -->
+<div class="activity-log" id="activityLog">
+  <h2>🗒️ Registro de actividad diaria</h2>
+  <div class="entry">
+    <h3>21/12/2026 — 3 emails de clientes/socios (últimas 24 h) · 0 leads mayoristas nuevos · 1 borrador de respuesta</h3>
+    <table>
+      <tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr>
+      <tr><td>Gisela Salazar (consumidor final, Provincia Compras) — no registrada</td><td>Re: Recibí el pedido con tapa abollada de bifera</td><td>Reclamo / cambio de producto</td><td class="pa">ALTA</td><td>Pide cambio de tapa 6141 (pedido 1683309009915-01) esta semana: viaja la semana próxima. Borrador de respuesta creado en Gmail; coordinar fecha con Logística.</td></tr>
+      <tr><td>GlobalTec – Alejandro (service, Concepción, Tucumán) — no registrado</td><td>RE: Invitación a sumarse como Servicio Técnico Oficial</td><td>Alta de service oficial</td><td class="pm">MEDIA</td><td>Confirma que se suma. Pide tabla de mano de obra, material de marketing, lista de precios de repuestos, procedimiento de garantías, manuales y convenio. Hay que juntar la información antes de responder.</td></tr>
+      <tr><td>Luis Lofiego (consumidor final, Santos Lugares) — no registrado</td><td>Consulta Repuestos (formulario web)</td><td>Consulta de repuestos</td><td class="pm">MEDIA</td><td>2 perillas de hornalla (00.PER.0001) + perilla de horno (00.PER.0002) para la cocina de 2 hornallas 1130. Cotizar y enviar a Dr. Carbone 3847 (CP 1676).</td></tr>
+    </table>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
