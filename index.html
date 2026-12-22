@@ -96,6 +96,13 @@ tr.row-conv:hover { background:#fff9c4; }
 .empty { text-align:center; padding:54px 20px; color:#bbb; }
 .empty .ico { font-size:40px; margin-bottom:8px; }
 .update-info { padding:7px 32px; font-size:11px; color:#bbb; text-align:right; }
+.activity-log { margin:16px 32px 32px; background:#fff; border-radius:8px; padding:16px 20px; box-shadow:0 1px 3px rgba(0,0,0,.08); font-size:13px; }
+.activity-log h2 { font-size:15px; margin:0 0 10px; }
+.activity-log .entry { border-top:1px solid #eee; padding:10px 0; }
+.activity-log .entry h3 { font-size:13px; margin:0 0 6px; color:#333; }
+.activity-log table { width:100%; border-collapse:collapse; font-size:12px; }
+.activity-log th, .activity-log td { text-align:left; padding:5px 6px; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+.activity-log .pa { color:#c0392b; font-weight:700; } .activity-log .pm { color:#d68910; font-weight:700; } .activity-log .pb { color:#7f8c8d; }
 </style>
 </head>
 <body>
@@ -134,6 +141,39 @@ tr.row-conv:hover { background:#fff9c4; }
   </table>
 </div>
 <div class="update-info" id="updateInfo"></div>
+
+<!-- ══════ REGISTRO DE ACTIVIDAD (rutina diaria CRM) ══════ -->
+<div class="activity-log" id="activityLog">
+  <h2>🗒️ Registro de actividad diaria</h2>
+  <div class="entry">
+    <h3>22/12/2026 — 21 casos con actividad (últimas 24 h) · 8 de prioridad alta · 1 lead mayorista nuevo · 8 borradores de respuesta</h3>
+    <table>
+      <tr><th>Cliente</th><th>Asunto</th><th>Tipo</th><th>Prioridad</th><th>Acción</th></tr>
+      <tr><td>Medvescek Leonardo (AA1076), vía Marcelo Grill</td><td>reclamo AA1076 - pedido ya cobrado el 4-12</td><td>Demora de entrega (pedido pagado)</td><td class="pa">ALTA</td><td>Borrador en Gmail. El cliente dice que parte del pedido fue por error a Bariloche y el resto está retenido en Junín de los Andes. Reclamar a Andreani 400400009199644 (17 bultos).</td></tr>
+      <tr><td>Gresznaryk de Kacser Patricia (AA1066), vía Marcelo Grill</td><td>reclamo aa1066</td><td>Faltante</td><td class="pa">ALTA</td><td>Borrador en Gmail. No recibió 24 u. cód. 477; Andreani 400400009099052 figura entregado. Pedir comprobante firmado.</td></tr>
+      <tr><td>Comercial Antártica SRL (AA0036), vía Logística / Paula Arentsen</td><td>Consulta estado entrega faltante (R 0022-00141695)</td><td>Entrega incompleta</td><td class="pa">ALTA</td><td>Borrador en Gmail. Andreani 400400009305386 figura con 13 bultos entregados; el cliente recibió aprox. 15 % y firmó incompleto. Abrir reclamo.</td></tr>
+      <tr><td>Casa Branchesi SA (4302)</td><td>RV: Consulta pedido</td><td>Pedido no recibido</td><td class="pa">ALTA</td><td>Borrador en Gmail. FC A 0021-00120197 figura entregada el 21/12 12 hs; a las 15:30 no había llegado. Confirmar y reclamar.</td></tr>
+      <tr><td>Ramos Diego (A01416), vía Marcelo Grill</td><td>reclamo A01416 - Ramos Diego</td><td>Producto fallado</td><td class="pa">ALTA</td><td>Borrador en Gmail. 2 sopletes con gatillo no encienden. FC A 0021-00118125 del 27/08/2026, dentro de los 6 meses de garantía. Confirmar código (2706 según factura).</td></tr>
+      <tr><td>Gisela Salazar (consumidor final) — no registrada</td><td>Re: Recibi el pedido con tapa abollada de bifera</td><td>Reclamo / cambio</td><td class="pa">ALTA</td><td>Borrador en Gmail. Pide pasar el cambio de la tapa 6141 a partir del 5 de enero. El borrador del 21/12 quedó desactualizado: no enviarlo.</td></tr>
+      <tr><td>Eduardo Piva (consumidor final) — no registrado</td><td>Fwd: Reclamo por termo</td><td>Garantía</td><td class="pa">ALTA</td><td>Borrador en Gmail. Compra del 14/03/2026; dice haber reclamado el 10/09/2026, antes de cumplirse los 6 meses. Se le pide comprobante.</td></tr>
+      <tr><td>Andrés Ignacio Sanchez (representante) — no registrado</td><td>Consulta reclamo cliente Teleco</td><td>Reclamo / cambio</td><td class="pa">ALTA</td><td>Borrador en Gmail. Falta el print. Posiblemente sea el caso Hernán Axelrad (PV-2612-0012, compra en Teleco Hogar Web); a confirmar.</td></tr>
+      <tr><td>HLB SRL / Fernando Lisai (Villa Nueva, Córdoba) — NUEVO</td><td>Alta mayorista (formulario web) + service oficial</td><td>Lead mayorista</td><td class="pm">MEDIA</td><td>Agregado a leads (vendedor por zona: Abat Nicolas). Pide condiciones comerciales; también envió los datos para el alta como service.</td></tr>
+      <tr><td>ICBC Mall</td><td>Estado de entrega de pedidos, diciembre y noviembre</td><td>Estado de pedidos</td><td class="pm">MEDIA</td><td>Diciembre: 12 sin despachar (eran 7 el 18/12), 24 de 46 entregados. Noviembre: 1 sin despachar. Despachar y cargar tracking.</td></tr>
+      <tr><td>Evelyn Aguilar (consumidor final) — no registrada</td><td>Re: Consulta</td><td>Venta de repuesto pendiente</td><td class="pm">MEDIA</td><td>Pregunta cuándo retirar la resistencia 00.RES600WI y si por transferencia vale lo mismo. Consultado a Rosa el 21/12; falta responderle.</td></tr>
+      <tr><td>Luis Lofiego (consumidor final) — no registrado</td><td>Re: Consulta Repuestos</td><td>Cotización</td><td class="pm">MEDIA</td><td>Suma al presupuesto la válvula 00.VALV-M10-GE. Cotizar.</td></tr>
+      <tr><td>Oscar Claudio Shejtman (consumidor final) — no registrado</td><td>Consulta Repuestos (formulario web)</td><td>Cotización</td><td class="pm">MEDIA</td><td>2 × 00.PER0009 + 1 × 00.PER0010, envío a La Lucila (CP 1637). Cotizar con envío.</td></tr>
+      <tr><td>Emanuel Barattucci (consumidor final) — no registrado</td><td>Pedido de respuesto</td><td>Consulta de repuesto</td><td class="pm">MEDIA</td><td>Acople plástico para sombrilla Broksol (caños de 22 y 19 mm). Confirmar stock, precio y retiro en Chacarita.</td></tr>
+      <tr><td>Carlos Lanuti / Silvia Alvarez (consumidor final) — no registrado</td><td>Re: Cotización 60 u. quemador 01.QUE204.Z</td><td>Pedido en curso</td><td class="pm">MEDIA</td><td>Pasó teléfonos de contacto. Ventas tiene que coordinar pago y envío.</td></tr>
+      <tr><td>PROMIND (service) — no registrado</td><td>Re: Invitación Servicio Técnico Oficial</td><td>Alta de service</td><td class="pm">MEDIA</td><td>Pide operatoria, tarifario y productos. Su remitente tiene un error (promintech): responder a suarezm@promindtech.com.ar.</td></tr>
+      <tr><td>Codechip (Mendoza) — no registrado</td><td>Re: Invitación Servicio Técnico Oficial</td><td>Alta de service</td><td class="pm">MEDIA</td><td>Envió los datos completos. Dar de alta.</td></tr>
+      <tr><td>Elsio Vitarello (Bella Vista, Corrientes) — no registrado</td><td>Re: Invitación Servicio Técnico Oficial</td><td>Alta de service</td><td class="pm">MEDIA</td><td>Interesado. Pedirle los datos para el alta.</td></tr>
+      <tr><td>Taller 1 / Julieta — no registrado</td><td>Re: Invitación Servicio Técnico Oficial</td><td>Alta de service</td><td class="pb">BAJA</td><td>Sigue por WhatsApp.</td></tr>
+      <tr><td>Claudio Carpena (vendedor registrado)</td><td>Devolución Della Valle / URGENTE Reclamo DELLA VALLE</td><td>Devolución</td><td class="pb">BAJA</td><td>Los 2 pallets ya llegaron. Por la devolución, se espera de Claudio el detalle de fallas y las facturas.</td></tr>
+      <tr><td>Taos Adrogué / Lorena Zerbi (AA0881)</td><td>Re: Reclamos.....</td><td>Reclamo en curso</td><td class="pb">BAJA</td><td>Logística le pidió la dirección para retirar las 2 parrillas 6220. A la espera.</td></tr>
+    </table>
+    <p>Cerrados sin acción: Grapes SRL, Unión Ferretera, Reynoso (entregados) y Etcheverry (cambio MES-10 confirmado). Desestimados: 3 formularios de prueba de Strike.</p>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <div class="modal-bg" id="convModal">
@@ -182,7 +222,8 @@ const leads = [
   { fecha:"2026-03-20", nombre:"Bautista",               apellido:"Bugnon",         razon_social:"Bugnon bautista",                     cuit:"20-47768729-7",  email:"davorsantafe@gmail.com",            telefono:"3425261035",        rubro:"Ferretería",                                              comentarios:"",                                                                                                        messageId:"19d0b2bf22c2b95e" },
   { fecha:"2026-03-20", nombre:"Manuel",                 apellido:"",               razon_social:"Joacin",                              cuit:"30690750186",    email:"deazevedoloureiromanuel@gmail.com", telefono:"1180590940",        rubro:"Artículos del hogar y camping",                           comentarios:"",                                                                                                        messageId:"19d0b1a73ecd37f7" },
   { fecha:"2026-03-19", nombre:"Oscar Daniel",           apellido:"González",       razon_social:"INSUMOS ODG",                         cuit:"20352277860",    email:"insumosodg@gmail.com",              telefono:"1131674501",        rubro:"Distribuidor",                                            comentarios:"",                                                                                                        messageId:"19d065156a580a4e" },
-  { fecha:"2026-03-19", nombre:"Carlos",                 apellido:"Cafferata",      razon_social:"CEC SA",                              cuit:"30619256634",    email:"cafferata@cecsa.com.ar",            telefono:"1144730562",        rubro:"Supermercados",                                           comentarios:"Interesado en gas para encendedores. Precio y compras mínimas.",                                          messageId:"19d04a24fa207bff" }
+  { fecha:"2026-03-19", nombre:"Carlos",                 apellido:"Cafferata",      razon_social:"CEC SA",                              cuit:"30619256634",    email:"cafferata@cecsa.com.ar",            telefono:"1144730562",        rubro:"Supermercados",                                           comentarios:"Interesado en gas para encendedores. Precio y compras mínimas.",                                          messageId:"19d04a24fa207bff" },
+  { fecha:"2026-12-21", nombre:"Fernando", apellido:"Lisai", razon_social:"HLB SRL", cuit:"30-71178710-7", email:"proveedores@ferretear.com.ar", telefono:"03534209137", rubro:"Ferretería industrial", comentarios:"Villa Nueva, Córdoba. Pide condiciones comerciales. También en alta como service oficial. Email alternativo: ferwlisai@gmail.com.", messageId:"1a29a410945bbc40" }
 ];
 
 // ══════════════════════════════════════════════════════════════
